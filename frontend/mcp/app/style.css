@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --color-background: #041c10;
+  --color-foreground: #071e12;
+  --color-popover: #0a2116;
+  --color-popover-foreground: #f6fff9;
+  --color-primary: #68f28f;
+  --color-primary-foreground: #002512;
+  --color-muted: #213d2e;
+  --color-muted-foreground: #46594f;
+  --color-ring: #50cf79;
+  --color-border: #ffffff28;
+  --color-secondary: #d8f6e1;
+  --color-secondary-foreground: #0b321c;
+  --color-destructive: #ef4444;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 4px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+@layer components {
+  .wrap {
+    width: min(85.6%, 1400px);
+    margin-inline: auto;
+  }
+  .heading {
+    font-size: clamp(36px, 3.6vw, 68px);
+    line-height: 1.07;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+    text-wrap: balance;
+  }
+  .sheet p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: #c7d7ce;
+  }
+  .sheet pre {
+    margin-top: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 759px) {
+    .wrap {
+      width: 88%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .typed > span:not(.still) {
+    display: none;
+  }
+  .typed .still {
+    display: inline;
+  }
+}
+
+html:not([data-theme="light"]) .dark-action,
+[data-theme="light"] .light-action {
+  display: none;
+}
+[data-theme="light"] {
+  --color-background: #eff9f2;
+  --color-popover: #fff;
+  --color-popover-foreground: #092a19;
+  --color-muted: #e4f2e8;
+  --color-primary: #096b39;
+  --color-primary-foreground: #fff;
+  --color-border: #09391f2e;
+  .sheet p,
+  .sheet .text-white\/70 {
+    color: #40594c;
+  }
+  .sheet .bg-black\/50 {
+    background: #edf7f0;
+  }
+  .sheet button:has(img) {
+    border-color: var(--color-border);
+  }
+  .sheet img,
+  #integrations img {
+    filter: none;
+  }
+  .sheet button:has(img):hover,
+  [data-slot="dialog-content"] li a:hover {
+    background: #eaf6ee;
+  }
+  footer {
+    color: var(--color-foreground);
+    border-top: 1px solid var(--color-border);
+  }
+
+  header .theme-toggle,
+  [data-slot="dialog-trigger"] {
+    box-shadow: 0 0 0 1px #0b442220;
+  }
+}
+
+:is(
+  .globo .hero,
+  .cubo .experience,
+  .cubo header
+) {
+  --color-primary: #68f28f;
+  --color-primary-foreground: #002512;
+}
