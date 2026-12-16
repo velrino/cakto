@@ -1,0 +1,26 @@
+.sales-tip {
+  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  left: var(--tip-x);
+  transform: translate(
+    clamp(
+      calc(10px - var(--tip-x)),
+      -50%,
+      calc(100vw - var(--tip-x) - 100% - 10px)
+    ),
+    calc(-100% - 16px)
+  );
+  transition: opacity 0.14s;
+  z-index: 2;
+}
+.sales-tip[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-width: 759px) {
+  .sales-tip {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
