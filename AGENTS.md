@@ -1,5 +1,9 @@
 # Cakto MCP contributor instructions
 
+## Engineering review
+
+Use [review](.agents/skills/review/SKILL.md) for code reviews and for the staged diff before committing code. Start with the intended behavior and verify each finding against callers and existing safeguards. For review-only requests, report findings without editing files. When fixes are explicitly requested, verify them and report any remaining risks.
+
 ## Frontend work
 
 Use the repository copies of the skills below. Read each applicable skill before implementation or review and apply its checks to the proposed diff before each authorized commit.
