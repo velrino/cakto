@@ -1,4 +1,4 @@
-// The watercourse splits into three moving bundles as the camera flies overhead.
+// The data stream splits into three moving bundles as the camera flies overhead.
 export const trails = /* glsl */ `
 float meander(float y){
  return .1*sin(y*9.)+.039*sin(y*17.+.5)+.34*y;
@@ -44,7 +44,7 @@ void main(){
  float threshold=smoothstep(.73,.97,f);
  float blocks=hash(floor(p*12.));
  float gate=smoothstep(.0,.24,threshold-length(p)*.62-blocks*.19);
- if(gate<1.)c=lake(p,f);
+ if(gate<1.)c=backdrop(p);
  if(gate>0.)c=mix(c,river(p,f),gate);
  c*=1.-smoothstep(.27,1.1,length(p))*.51;
  c+=(hash(gl_FragCoord.xy)-.5)*.018;

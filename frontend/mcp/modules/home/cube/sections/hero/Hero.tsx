@@ -1,3 +1,4 @@
+import { useSalesTip } from "../../../shared/ui/useSalesTip";
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import { copy, type Connect } from "@/modules/mcp";
 import type { Lang } from "@/shared/i18n";
@@ -11,14 +12,25 @@ export default function Hero({
   lang: Lang;
   connect: Connect;
 }) {
-  const { track, host, chapter, visit } = useJourney();
+  const { slider, tip, show } = useSalesTip(
+    lang,
+    lang === "pt" ? "Exemplos de vendas no cubo" : "Cube sales examples",
+  );
+  const { track, host, chapter, visit } = useJourney(show);
   const t = copy[lang],
     list = chapters[lang],
     current = list[chapter];
   return (
     <section ref={track} className="experience">
       <div className="viewport">
-        <div className="landscape" ref={host} aria-hidden />
+        <div
+          className="landscape"
+          ref={host}
+          {...slider}
+          tabIndex={chapter === 0 ? 0 : -1}
+          aria-hidden={chapter !== 0}
+        />
+        {tip}
         <div className="frame" aria-hidden />
         <nav
           className="chapters"

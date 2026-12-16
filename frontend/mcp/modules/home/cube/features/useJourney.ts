@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { mount } from "./scene";
 
-export function useJourney() {
+export function useJourney(
+  show: (id: number | null, x?: number, y?: number) => void,
+) {
   const track = useRef<HTMLElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
@@ -81,7 +83,7 @@ export function useJourney() {
     sync();
     import("./scene").then((mod) => {
       if (!dead) {
-        scene = mod.mount(node, sync);
+        scene = mod.mount(node, sync, show);
         sync();
       }
     });
@@ -99,6 +101,6 @@ export function useJourney() {
       document.removeEventListener("visibilitychange", sync);
       scene?.dispose();
     };
-  }, []);
+  }, [show]);
   return { track, host, chapter, visit };
 }
