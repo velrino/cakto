@@ -111,6 +111,7 @@ export function mount(
     if (!dead) {
       host.append(canvas);
       draw();
+      sync();
     }
   });
   land.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -219,6 +220,7 @@ export function mount(
     return { ring, radius, beacon };
   });
   function draw() {
+    if (dead || !canvas.isConnected) return;
     earth.rotation.set(0.22, angle, -0.17, "ZXY");
     for (const c of connections) {
       const progress = ((c.phase + (angle + 12) * 1.8) % 1) * 100;
@@ -236,6 +238,7 @@ export function mount(
     renderer.render(scene, camera);
   }
   function tick(now: number) {
+    if (dead) return;
     if (now - last > 31) {
       angle += Math.min(65, now - last) * 0.000085;
       last = now;
@@ -246,6 +249,7 @@ export function mount(
   const hero = host.closest("section")!;
   function sync() {
     cancelAnimationFrame(frame);
+    if (dead || !canvas.isConnected) return;
     if (
       visible &&
       !document.hidden &&

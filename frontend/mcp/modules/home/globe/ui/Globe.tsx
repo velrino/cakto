@@ -24,17 +24,24 @@ export default function Globe({ lang }: { lang: Lang }) {
     function outside(e: PointerEvent) {
       if (!node.contains(e.target as Node)) clear();
     }
-    import("../features/globe").then(({ mount }) => {
-      if (!disposed)
-        stop = mount(node, (index, x, y) => {
-          if (index === null) {
-            clear();
-            return;
-          }
-          const rect = stage.current!.getBoundingClientRect();
-          show(index, x - rect.left, y - rect.top);
-        });
-    });
+    import("../features/globe")
+      .then(({ mount }) => {
+        if (!disposed)
+          stop = mount(node, (index, x, y) => {
+            if (index === null) {
+              clear();
+              return;
+            }
+            const rect = stage.current!.getBoundingClientRect();
+            show(index, x - rect.left, y - rect.top);
+          });
+      })
+      .catch(() => {
+        if (!disposed)
+          console.warn(
+            "Globe rendering unavailable. Using the static preview.",
+          );
+      });
     window.addEventListener("keydown", dismiss);
     window.addEventListener("pointerdown", outside);
     window.addEventListener("scroll", clear);
