@@ -42,3 +42,15 @@ npm run dev -- --port 3042
 ```
 
 Open [localhost:3042](http://localhost:3042/). The first visit offers a choice between `/globe` and `/cube`. The browser remembers the selection. Use the header to switch experiences or add `?lang=en` to view either page in English. Portuguese is the default.
+
+## Verify the static site
+
+From `frontend/mcp`, run the same checks as the Pages workflow. The browser tests use an installed Google Chrome and read the static export directly.
+
+```sh
+export NEXT_PUBLIC_BASE_PATH=/cakto
+npm run lint
+npm run typecheck
+npm run build
+npm test
+```
