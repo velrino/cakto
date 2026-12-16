@@ -1,3 +1,4 @@
+import legacyRoutes from "./legacy-routes.json";
 import type { NextConfig } from "next";
 import { basePath } from "./lib/basePath";
 
@@ -9,10 +10,11 @@ const config: NextConfig = {
     ? { output: "export", trailingSlash: true }
     : {
         async redirects() {
-          return [
-            { source: "/a", destination: "/globo", permanent: false },
-            { source: "/c", destination: "/cubo", permanent: false },
-          ];
+          return Object.entries(legacyRoutes).map(([from, to]) => ({
+            source: "/" + from,
+            destination: "/" + to,
+            permanent: false,
+          }));
         },
       }),
 };

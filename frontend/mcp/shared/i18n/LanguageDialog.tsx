@@ -1,5 +1,5 @@
 import { basePath } from "@/lib/basePath";
-import { useSearchParams } from "next/navigation";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronDown, Globe } from "lucide-react";
@@ -29,15 +29,11 @@ export default function LanguageDialog({
   open: boolean;
   setOpen: (open: boolean) => void;
 }) {
-  const params = useSearchParams();
   function languageUrl(code: Lang) {
-    const query = new URLSearchParams(params);
+    if (!open) return "?lang=" + code;
+    const query = new URLSearchParams(window.location.search);
     query.set("lang", code);
-    return (
-      "?" +
-      query.toString() +
-      (typeof window === "undefined" ? "" : window.location.hash)
-    );
+    return "?" + query.toString() + window.location.hash;
   }
   const t =
     lang === "pt"

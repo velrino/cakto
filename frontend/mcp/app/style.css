@@ -122,11 +122,7 @@ html:not([data-theme="light"]) .dark-action,
   }
 }
 
-:is(
-  .globo .hero,
-  .cubo .experience,
-  .cubo header
-) {
+:is(.home-globe .hero, .home-cube .experience, .home-cube header) {
   --color-primary: #68f28f;
   --color-primary-foreground: #002512;
 }

@@ -1,1 +1,1 @@
-export { default } from "./globo/page";
+export { default } from "./globe/page";
