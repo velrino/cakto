@@ -3,7 +3,7 @@
 import { basePath } from "@/lib/basePath";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { ArrowUpRight, Check, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,16 +45,24 @@ function preference() {
 export default function ExperienceDialog({
   lang,
   current,
+  open,
+  setOpen,
 }: {
   lang: Lang;
   current: Experience;
+  open: boolean;
+  setOpen: (open: boolean) => void;
 }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+
   const [firstVisit, setFirstVisit] = useState(false);
   const pt = lang === "pt";
   const change = pt ? "Trocar experiência" : "Switch experience";
 
+  const showChooser = useEffectEvent(() => {
+    setFirstVisit(true);
+    setOpen(true);
+  });
   useEffect(() => {
     const saved = preference();
     if (saved) {
@@ -63,8 +71,7 @@ export default function ExperienceDialog({
       return;
     }
     const frame = requestAnimationFrame(() => {
-      setFirstVisit(true);
-      setOpen(true);
+      showChooser();
     });
     return () => cancelAnimationFrame(frame);
   }, [router]);

@@ -1,9 +1,9 @@
 import { basePath } from "@/lib/basePath";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronDown, Globe } from "lucide-react";
-import { languageUrl, type Lang } from "./index";
+import { type Lang } from "./index";
 import {
   Dialog,
   DialogContent,
@@ -20,9 +20,25 @@ const languages: Record<
   en: { name: "English", locale: "en", flag: "us", code: "en" },
   pt: { name: "Português", locale: "pt-BR", flag: "br", code: "pt" },
 };
-export default function LanguageDialog({ lang }: { lang: Lang }) {
-  const [current, setCurrent] = useState<URL>();
-  const [open, setOpen] = useState(false);
+export default function LanguageDialog({
+  lang,
+  open,
+  setOpen,
+}: {
+  lang: Lang;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
+  const params = useSearchParams();
+  function languageUrl(code: Lang) {
+    const query = new URLSearchParams(params);
+    query.set("lang", code);
+    return (
+      "?" +
+      query.toString() +
+      (typeof window === "undefined" ? "" : window.location.hash)
+    );
+  }
   const t =
     lang === "pt"
       ? { language: "Idioma", close: "Fechar" }
@@ -31,13 +47,7 @@ export default function LanguageDialog({ lang }: { lang: Lang }) {
     a.name.localeCompare(b.name, lang),
   );
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (next) setCurrent(new URL(window.location.href));
-        setOpen(next);
-      }}
-    >
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <Button
@@ -71,7 +81,7 @@ export default function LanguageDialog({ lang }: { lang: Lang }) {
             return (
               <li key={locale}>
                 <Link
-                  href={current ? languageUrl(code, current) : "?lang=" + code}
+                  href={languageUrl(code)}
                   scroll={false}
                   hrefLang={locale}
                   lang={locale}

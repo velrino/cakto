@@ -1,6 +1,8 @@
 .cubo {
-  header {
-    background: linear-gradient(#010e0cfa, #010e0cbb 55%, transparent);
+  @media (min-width: 760px) {
+    header {
+      background: linear-gradient(#010e0cfa, #010e0cbb 55%, transparent);
+    }
   }
   header nav a:hover {
     color: var(--color-primary);
