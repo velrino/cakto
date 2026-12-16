@@ -1,6 +1,6 @@
 import { ThemeProvider } from "next-themes";
 import "./style.css";
-import { copy } from "@/modules/mcp/data/copy";
+import { copy } from "@/modules/mcp/content";
 
 export const viewport = {
   width: "device-width",

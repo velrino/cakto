@@ -2,7 +2,7 @@
 import { Suspense, useEffect, type ComponentType } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Lang } from "@/shared/i18n";
-import { copy } from "@/modules/mcp/data/copy";
+import { copy } from "@/modules/mcp/content";
 
 type Props = { Home: ComponentType<{ lang: Lang }> };
 

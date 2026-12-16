@@ -1,4 +1,4 @@
-import { copy as common } from "@/modules/mcp/data/copy";
+import { copy as common } from "@/modules/mcp/content";
 export const copy = {
   pt: {
     ...common.pt,
