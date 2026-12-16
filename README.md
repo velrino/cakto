@@ -1,5 +1,16 @@
 # Cakto MCP
 
+<table align="center">
+  <tr>
+    <th width="50%"><a href="https://github.com/user-attachments/assets/ff6e3be2-ce2c-483a-be51-620711c62e82">Cube</a></th>
+    <th width="50%"><a href="https://github.com/user-attachments/assets/a850ec32-7e27-4618-bcbc-68839f53aefe">Globe</a></th>
+  </tr>
+  <tr>
+    <td align="center"><video src="https://github.com/user-attachments/assets/ff6e3be2-ce2c-483a-be51-620711c62e82" width="100%" controls muted playsinline></video></td>
+    <td align="center"><video src="https://github.com/user-attachments/assets/a850ec32-7e27-4618-bcbc-68839f53aefe" width="100%" controls muted playsinline></video></td>
+  </tr>
+</table>
+
 [Live demo](https://velrino.github.io/cakto/) · [Globe](https://velrino.github.io/cakto/globe/?lang=en) · [Cube](https://velrino.github.io/cakto/cube/?lang=en)
 
 This is a personal exercise in designing two ways to introduce the same product. I built a rotating globe with sample sales and a scroll-driven cube with three chapters. Both lead to the same instructions for connecting an AI client to Cakto MCP.
