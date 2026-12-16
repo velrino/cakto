@@ -1,0 +1,240 @@
+.cubo {
+  header {
+    background: linear-gradient(#010e0cfa, #010e0cbb 55%, transparent);
+  }
+  header nav a:hover {
+    color: var(--color-primary);
+  }
+  .experience {
+    height: 340svh;
+    min-height: 1800px;
+    background: #010907;
+    color: white;
+  }
+  .viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 580px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .landscape,
+  .landscape canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .landscape:empty {
+    background:
+      radial-gradient(ellipse at 50% 40%, #0a532e, transparent 52%), #01120e;
+  }
+  .viewport:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      transparent 44%,
+      #00050420 54%,
+      #0109099c 84%,
+      #000706c9
+    );
+  }
+  .frame {
+    position: absolute;
+    pointer-events: none;
+    inset: 12% 3.6% 4%;
+    border: 1px solid #caffec24;
+    border-radius: 24px;
+    mask-image: linear-gradient(transparent 0%, #000 14%, #000 100%);
+  }
+  .chapters,
+  .scene-bottom,
+  .connect {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .chapters {
+    position: absolute;
+    left: 3.6%;
+    top: 44%;
+    transform: translateY(-50%);
+    display: grid;
+    gap: 4px;
+  }
+  .chapters button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0;
+    text-transform: uppercase;
+    opacity: 0.55;
+    transform: translateX(-3px);
+    transition: opacity 0.3s;
+  }
+  .chapters button span {
+    height: 7px;
+    width: 7px;
+    box-shadow: 0 0 0 3px #01140e;
+    border-radius: 50%;
+    background: #759b8b;
+  }
+  .chapters button[aria-current],
+  .chapters button:hover {
+    opacity: 1;
+  }
+  .chapters button[aria-current] span {
+    background: #9cffbf;
+    box-shadow: 0 0 14px #69ff9d;
+  }
+  .caption {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 680px;
+    text-align: center;
+    opacity: var(--reveal, 1);
+    text-shadow: 0 2px 18px #001b12;
+  }
+  .caption h1 {
+    font-size: clamp(29px, min(3vw, 4.35svh), 60px);
+    font-weight: 580;
+    line-height: 1.01;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .glyph {
+    display: inline-block;
+    animation: materialize 0.44s var(--delay) both;
+  }
+  .caption p {
+    max-width: 470px;
+    margin: clamp(10px, 1.5svh, 18px) auto 0;
+    line-height: 1.42;
+    font-size: clamp(14px, 1.72svh, 19px);
+    color: #d5e2df;
+    text-wrap: balance;
+  }
+  .connect {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    background: #072819ba;
+    border: 1px solid #b8ffda63;
+    padding: 13px 20px;
+    margin-top: clamp(12px, 2svh, 28px);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: background 0.24s;
+  }
+  .connect:hover {
+    background: #105839;
+  }
+  .scene-bottom {
+    position: absolute;
+    inset: auto 3.6% 4%;
+    height: 6svh;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    border-top: 1px solid #caffec24;
+    font-size: 10px;
+  }
+  .scene-bottom:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 1px;
+    width: calc((0.05 + var(--position, 0) * 0.95) * 100%);
+    background: #80ffb9;
+  }
+  .scene-bottom button,
+  .scene-bottom a {
+    display: flex;
+    text-transform: uppercase;
+    align-items: center;
+    gap: 9px;
+  }
+  .scene-bottom button {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  @media (max-width: 780px) {
+    .chapters {
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 5px;
+    }
+    .chapters button {
+      font-size: 0;
+      gap: 0;
+      padding: 12px;
+    }
+    .caption h1 {
+      font-size: min(7.5vw, 4svh);
+    }
+    .caption p {
+      max-width: 80vw;
+    }
+    .scene-bottom a {
+      display: none;
+    }
+    .scene-bottom button {
+      white-space: nowrap;
+    }
+    .landscape {
+      transform: translateY(-4%);
+    }
+  }
+  @media (max-height: 705px) {
+    .caption {
+      top: 58%;
+    }
+    .caption h1 {
+      font-size: min(6.8vw, 27px);
+    }
+    .caption p {
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .connect {
+      margin-top: 10px;
+      padding: 9px 16px;
+    }
+    .scene-bottom {
+      bottom: 2%;
+      height: 5svh;
+      min-height: 26px;
+    }
+    .frame {
+      bottom: 2%;
+    }
+  }
+}
+@keyframes materialize {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
