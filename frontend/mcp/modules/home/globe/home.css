@@ -144,3 +144,22 @@
     background: radial-gradient(ellipse at 60% 75%, #39ff893a, transparent 24%);
   }
 }
+
+.home-globe header {
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s;
+}
+.home-globe header[data-scrolled] {
+  background: rgb(3 12 8 / 94%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 #ffffff15;
+  pointer-events: auto;
+}
+[data-theme="light"] .home-globe header[data-scrolled] {
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 0 #05281718;
+}
+.home-globe #integrations {
+  scroll-margin-top: 80px;
+}

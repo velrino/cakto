@@ -7,12 +7,17 @@ export default function Reveal({ title }: { title: string }) {
     const node = heading.current!;
     const page = node.closest("main")!;
     const hero = page.querySelector("section")!;
+    const header = page.parentElement!.querySelector("header")!;
     const words = Array.from(node.children) as HTMLElement[];
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     const clamp = (n: number) => Math.max(0, Math.min(1, n));
     function update() {
       frame = 0;
+      header.toggleAttribute(
+        "data-scrolled",
+        scrollY >= hero.offsetHeight - header.offsetHeight,
+      );
       const progress = clamp(scrollY / hero.offsetHeight);
       const reveal = motion.matches ? 1 : clamp((progress - 0.22) / 0.54);
       page.style.setProperty(
