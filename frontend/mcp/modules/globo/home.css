@@ -51,18 +51,23 @@
       .hero {
         min-height: clamp(730px, calc(620px + 32vw), 860px);
         align-items: flex-start;
-        padding-top: max(100px, 13svh);
+        padding-top: max(88px, 11svh);
         background:
           radial-gradient(ellipse at 55% 75%, #0d6134, transparent 62%), #022817;
       }
       .message {
+        text-align: center;
+        margin-inline: auto;
+        width: 100%;
         transform: translateY(calc(-6svh * var(--progress, 0)));
       }
       .message p {
-        max-width: 360px;
+        max-width: 340px;
+        margin-inline: auto;
+        text-wrap: balance;
       }
       h1 {
-        font-size: clamp(36px, 10.65vw, 60px);
+        font-size: clamp(30px, 9.8vw, 52px);
       }
       .paper {
         border-radius: calc((1 - var(--progress, 0)) * 36px)

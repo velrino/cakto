@@ -2,6 +2,13 @@ import { ThemeProvider } from "next-themes";
 import "./style.css";
 import { copy } from "@/modules/mcp/data/copy";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export const metadata = {
   title: "Cakto MCP | Conecte sua IA",
   description: copy.pt.description,
