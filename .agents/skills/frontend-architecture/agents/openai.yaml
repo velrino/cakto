@@ -1,0 +1,3 @@
+interface:
+  display_name: "Frontend Architecture"
+  short_description: "Organize React modules and review import boundaries"
