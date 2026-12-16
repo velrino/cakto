@@ -71,8 +71,12 @@ export default function ExperienceDialog({
   useEffect(() => {
     const saved = preference();
     if (saved) {
-      if (window.location.pathname === basePath + "/")
-        router.replace("/" + saved + window.location.search);
+      const { pathname, search, hash } = window.location;
+      if (pathname === basePath + "/") {
+        // Only the globe includes the examples section.
+        const destination = hash === "#how" ? "globe" : saved;
+        router.replace("/" + destination + search + hash);
+      }
       return;
     }
     const frame = requestAnimationFrame(() => {

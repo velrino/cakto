@@ -160,6 +160,6 @@
   background: rgb(255 255 255 / 94%);
   box-shadow: 0 1px 0 #05281718;
 }
-.home-globe #integrations {
-  scroll-margin-top: 80px;
+.home-globe :is(#integrations, #how) {
+  scroll-margin-top: 96px;
 }
