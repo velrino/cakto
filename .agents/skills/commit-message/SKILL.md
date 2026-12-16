@@ -1,33 +1,33 @@
 ---
 name: commit-message
-description: Write, check, or amend Git commit messages for Cakto MCP using a contextual emoji, an uppercase scope in brackets, and a short English description.
+description: Draft or review English commit messages with an emoji and uppercase scope for repositories using this convention. Use before an authorized commit or amend. Follow any more specific repository instructions.
 ---
 
-# Cakto MCP commit messages
+# Commit messages
 
-Use `EMOJI [CONTEXT] DESC` as the subject. Choose the emoji for the change and use the actual area in brackets, such as `[PROJECT]`, `[FRONTEND]`, or `[SQUARE]`. Start the description with an English verb. If the user supplies an exact subject, use it as written.
+Check the applicable repository instructions and recent subjects first. Respect a user-supplied subject verbatim. When a repository has its own commit skill, use that version.
 
-Use `[BACKEND]` for general server changes and a more specific scope such as `[API]`, `[DB]`, or `[SQUARE]` when it identifies the affected area. If a commit spans the frontend and backend to deliver one feature, use the feature as the scope, such as `[MENU]`.
+## Prepare one coherent change
 
-The following examples are a starting point for choosing an emoji.
+- Inspect the working tree and staged diff. Separate independent changes into meaningful stages when requested. Keep a move with its import updates so the commit remains usable.
+- Review the proposed files for unrelated changes and sensitive values. Preserve unrelated staged and unstaged work. Check the staged diff for whitespace errors.
+- For a review or a draft, leave the index and history untouched. Commit, amend, push and deploy only within the user's authorization.
 
-| Change | Example |
+## Write the message
+
+Use `EMOJI [SCOPE] Verb and concise description`. Choose the narrowest meaningful scope from the changed behavior. Use an imperative English verb and omit the final period in the subject.
+
+| Change | Example subject |
 | --- | --- |
-| Project start | `🚀 [PROJECT] Start project` |
-| Server setup | `🏗️ [BACKEND] Set up the server` |
-| Feature | `✨ [API] Add menu endpoint` |
-| Feature across layers | `✨ [MENU] Show live menu prices` |
-| Design | `🎨 [FRONTEND] Refine mobile menu layout` |
-| Accessibility | `♿ [FRONTEND] Add keyboard navigation` |
-| Database | `🗃️ [DB] Add menu items table` |
-| Integration | `🔌 [SQUARE] Sync menu items from Square` |
-| Analytics | `📊 [POSTHOG] Track order button clicks` |
-| Bug fix | `🐛 [BACKEND] Fix duplicate order creation` |
-| Refactor | `♻️ [FRONTEND] Simplify menu rendering` |
-| Performance | `⚡ [FRONTEND] Reduce image loading time` |
-| Documentation | `📝 [DOCS] Document commit conventions` |
-| Menu content | `🍔 [MENU] Add combo meals` |
+| Feature | ✨ [HOME] Let visitors switch experiences |
+| Fix | 🐛 [GLOBE] Clear the tooltip after scrolling |
+| Visual change | 🎨 [UI] Align client buttons on small screens |
+| Accessibility | ♿ [HOME] Support keyboard navigation in both scenes |
+| Refactor | ♻️ [MCP] Share connection instructions across clients |
+| Performance | ⚡ [CUBE] Pause rendering outside the viewport |
+| Tooling | 🔧 [CI] Check module boundaries before deployment |
+| Documentation | 📝 [DOCS] Explain the home module structure |
 
-For new commits, add a brief English body explaining what changed and why. Include exactly one `Co-authored-by: Codex <codex@openai.com>` trailer in every commit created or amended by Codex. When amending, preserve the human author, other co-authors, and any message content outside the requested edit.
+Add a short English body explaining what changed and why. Mention a tradeoff or migration only when it affects the reader.
 
-Use this convention for authorized Git actions. A request to draft or check a message does not authorize a commit, amend, or push.
+Include exactly one `Co-authored-by: Codex <codex@openai.com>` trailer in each commit created or amended by Codex. Keep the human author, other coauthors and unrelated message content intact on amend. Verify the resulting subject, trailers and changed files.
