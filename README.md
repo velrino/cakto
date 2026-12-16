@@ -1,5 +1,7 @@
 # Cakto MCP
 
+[Live demo](https://velrino.github.io/cakto/) · [Globe](https://velrino.github.io/cakto/globo/?lang=en) · [Cube](https://velrino.github.io/cakto/cubo/?lang=en)
+
 This is a personal exercise in designing two ways to introduce the same product. I built a rotating globe with sample sales and a scroll-driven cube with three chapters. Both lead to the same instructions for connecting an AI client to Cakto MCP.
 
 This independent prototype uses illustrative data. It does not access a Cakto account or process payments.
