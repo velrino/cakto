@@ -20,7 +20,7 @@ const experiences = [
   { id: "globe", pt: "Globo", en: "Globe", image: "/globe.webp" },
   { id: "cube", pt: "Cubo", en: "Cube", image: "/scene-cube.webp" },
 ] as const;
-type Experience = (typeof experiences)[number]["id"];
+export type Experience = (typeof experiences)[number]["id"];
 const key = "cakto-experience";
 let sessionChoice: Experience | undefined;
 

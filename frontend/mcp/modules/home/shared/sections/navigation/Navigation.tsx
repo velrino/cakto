@@ -15,7 +15,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import ExperienceDialog from "@/modules/home/features/experience/ExperienceDialog";
+import ExperienceDialog, {
+  type Experience,
+} from "../../features/experience/ExperienceDialog";
 import LanguageDialog from "@/shared/i18n/LanguageDialog";
 import ThemeToggle from "@/shared/theme/ThemeToggle";
 import type { Lang } from "@/shared/i18n";
@@ -28,7 +30,7 @@ export default function Navigation({
   connect,
 }: {
   lang: Lang;
-  current: "globe" | "cube";
+  current: Experience;
   connect: Connect;
 }) {
   const [panel, setPanel] = useState<Panel>();
