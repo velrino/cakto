@@ -30,8 +30,14 @@
     z-index: -2;
   }
   .landscape:empty {
-    background:
-      radial-gradient(ellipse at 50% 40%, #0a532e, transparent 52%), #01120e;
+    background: #010907;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 9% 0 46%;
+      background: var(--cube-preview) center / contain no-repeat;
+      mask-image: radial-gradient(ellipse closest-side, black 75%, transparent);
+    }
   }
   .viewport:after {
     content: "";

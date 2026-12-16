@@ -40,38 +40,49 @@ export function useJourney(
     function update(now: number) {
       const dt = Math.min(0.064, (now - last) / 1000);
       last = now;
-      if (!motion.matches) time += dt;
-      progress = motion.matches
+      const animate = scene && !motion.matches;
+      if (animate) time += dt;
+      progress = !animate
         ? Math.round(goal)
         : progress + (goal - progress) * (1 - Math.exp(-dt * 9));
       const next = progress < 0.89 ? 0 : progress < 1.57 ? 1 : 2;
       if (next !== active) {
+        if (document.activeElement === node && next !== 0) {
+          el.querySelectorAll<HTMLButtonElement>(".chapters button")[
+            next
+          ]?.focus({ preventScroll: true });
+        }
         active = next;
         setChapter(next);
       }
-      const opacity =
-        1 -
-        Math.max(
-          0,
-          1 - Math.abs(progress - 0.89) / 0.175,
-          1 - Math.abs(progress - 1.57) / 0.19,
-        );
+      const opacity = !animate
+        ? 1
+        : 1 -
+          Math.max(
+            0,
+            1 - Math.abs(progress - 0.89) / 0.175,
+            1 - Math.abs(progress - 1.57) / 0.19,
+          );
       el.style.setProperty("--reveal", String(opacity));
       el.style.setProperty("--position", String(progress / 2));
       scene?.draw(progress, time);
     }
     function tick(now: number) {
-      if (motion.matches || now - last > 31) update(now);
-      if (!motion.matches) frame = requestAnimationFrame(tick);
+      if (dead || !visible || document.hidden) return;
+      const animate = scene && !motion.matches;
+      if (!animate || now - last > 31) update(now);
+      if (animate) frame = requestAnimationFrame(tick);
     }
     function sync() {
       cancelAnimationFrame(frame);
       measure();
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+      if (!dead && visible && !document.hidden)
+        frame = requestAnimationFrame(tick);
     }
     function scroll() {
-      measure();
-      if (motion.matches) sync();
+      show(null);
+      if (!scene || motion.matches) sync();
+      else measure();
     }
     const view = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -81,12 +92,17 @@ export function useJourney(
     measure();
     progress = goal;
     sync();
-    import("./scene").then((mod) => {
-      if (!dead) {
-        scene = mod.mount(node, sync, show);
-        sync();
-      }
-    });
+    import("./scene")
+      .then((mod) => {
+        if (!dead) {
+          scene = mod.mount(node, sync, show);
+          sync();
+        }
+      })
+      .catch(() => {
+        if (!dead)
+          console.warn("Cube rendering unavailable. Using the static preview.");
+      });
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", sync);
     document.addEventListener("visibilitychange", sync);

@@ -1,3 +1,4 @@
+import { basePath } from "@/lib/basePath";
 import { useSalesTip } from "../../../shared/ui/useSalesTip";
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import { copy, type Connect } from "@/modules/mcp";
@@ -26,9 +27,12 @@ export default function Hero({
         <div
           className="landscape"
           ref={host}
-          {...slider}
-          tabIndex={chapter === 0 ? 0 : -1}
-          aria-hidden={chapter !== 0}
+          style={
+            {
+              "--cube-preview": "url(" + basePath + "/scene-cube.webp)",
+            } as React.CSSProperties
+          }
+          {...(chapter === 0 ? slider : { "aria-hidden": true })}
         />
         {tip}
         <div className="frame" aria-hidden />
